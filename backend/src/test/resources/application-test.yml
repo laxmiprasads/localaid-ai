@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:localaid_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-with-more-than-thirty-two-bytes-123456
+    expiration-ms: 3600000
+  cors:
+    allowed-origins: http://localhost:4200
+  ai:
+    enabled: false
+    service-url: http://localhost:8000
+    internal-key: test-internal-key
+    timeout-ms: 5000
+  seed:
+    enabled: false

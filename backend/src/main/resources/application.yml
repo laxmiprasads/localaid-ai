@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: localaid-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:localaid_ai}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:none}
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:localaid-dev-only-jwt-secret-key-at-least-32-bytes-long!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  ai:
+    enabled: ${AI_SERVICE_ENABLED:true}
+    service-url: ${AI_SERVICE_URL:http://localhost:8000}
+    internal-key: ${INTERNAL_AI_KEY:dev-internal-ai-key}
+    timeout-ms: ${AI_SERVICE_TIMEOUT_MS:20000}
+  seed:
+    enabled: ${SEED_ENABLED:true}

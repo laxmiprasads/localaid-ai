@@ -1,0 +1,23 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" [routerLink]="auth.homeRouteForRole(auth.userRole())">
+      <span class="brand-dot"></span>
+      <span>LocalAid AI</span>
+      <span class="brand-tag">Water Response v1</span>
+    </a>
+
+    <nav class="nav-actions">
+      @if (auth.user(); as user) {
+        <span class="user-pill">{{ user.name }} &bull; {{ user.role }}</span>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="auth.logout()">Sign Out</button>
+      } @else {
+        <a class="btn btn-secondary btn-sm" routerLink="/login">Sign In</a>
+        <a class="btn btn-primary btn-sm" routerLink="/register">Register</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
