@@ -22,6 +22,7 @@ def create_app(llm_client: GeminiJsonClient | None = None) -> FastAPI:
     run_intake_graph = build_intake_graph(client)
     run_coordination_graph = build_coordination_graph(client)
 
+    @app.get("/")
     @app.get("/health")
     def health() -> dict[str, str | bool]:
         return {

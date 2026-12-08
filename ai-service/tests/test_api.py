@@ -47,3 +47,16 @@ def test_health_and_internal_key_protection():
     )
     assert ok.status_code == 200
     assert ok.json()["estimated_demand_liters"] >= 100
+
+
+def test_vercel_rewrite_path_restoration():
+    from fastapi import FastAPI
+    from api.index import app as vercel_app
+
+    assert isinstance(vercel_app, FastAPI)
+    client = TestClient(vercel_app)
+
+    assert client.get("/health").status_code == 200
+    rewritten = client.get("/api/index.py?__vpath=/health")
+    assert rewritten.status_code == 200
+    assert rewritten.json()["status"] == "UP"
